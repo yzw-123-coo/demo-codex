@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>你的名字 / Your Name - 技术手记</title>
+  <meta name="description" content="一个温暖、安静、面向技术写作的个人博客主页。">
+  <style>
+    :root {
+      --ink: #25211d;
+      --muted: #71685e;
+      --paper: #fffaf2;
+      --paper-deep: #f5ead8;
+      --line: rgba(77, 63, 49, 0.18);
+      --green: #516d5b;
+      --brick: #a7523f;
+      --gold: #c58b3e;
+      --blue: #405f73;
+      --shadow: 0 22px 60px rgba(58, 45, 31, 0.14);
+      color-scheme: light;
+      font-family: Inter, "Noto Sans SC", "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 8% 6%, rgba(197, 139, 62, 0.13), transparent 26rem),
+        radial-gradient(circle at 88% 18%, rgba(64, 95, 115, 0.11), transparent 24rem),
+        linear-gradient(180deg, #fffaf2 0%, #f8efe3 54%, #fffaf7 100%);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 250, 242, 0.82);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: grid;
+      gap: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .brand span:first-child {
+      font-size: 18px;
+    }
+
+    .brand span:last-child {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      min-height: 36px;
+      padding: 7px 12px;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover {
+      background: rgba(81, 109, 91, 0.11);
+      color: var(--green);
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    .section {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 84px 0;
+    }
+
+    .hero {
+      min-height: calc(100vh - 68px);
+      display: grid;
+      align-items: center;
+      padding: 46px 0 76px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(320px, 1.08fr);
+      align-items: center;
+      gap: 54px;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--brick);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(44px, 7vw, 86px);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 18px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .button.primary {
+      background: var(--green);
+      color: #fffdf8;
+      box-shadow: 0 14px 26px rgba(81, 109, 91, 0.24);
+    }
+
+    .button.secondary {
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.42);
+      color: var(--ink);
+    }
+
+    .hero-media {
+      position: relative;
+      border: 1px solid rgba(77, 63, 49, 0.16);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: var(--paper-deep);
+    }
+
+    .hero-media img {
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      object-fit: cover;
+    }
+
+    .media-caption {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      max-width: calc(100% - 36px);
+      padding: 10px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      border-radius: 8px;
+      background: rgba(255, 250, 242, 0.76);
+      backdrop-filter: blur(12px);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section h2 {
+      margin-bottom: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1;
+    }
+
+    .section-note {
+      max-width: 430px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .articles {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .article-card {
+      min-height: 276px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, 0.68);
+      box-shadow: 0 16px 40px rgba(58, 45, 31, 0.08);
+    }
+
+    .article-card.featured {
+      grid-column: span 2;
+      background:
+        linear-gradient(180deg, rgba(37, 33, 29, 0.06), rgba(37, 33, 29, 0.18)),
+        url("assets/article.png") center / cover;
+      color: #fffdf8;
+      text-shadow: 0 1px 12px rgba(37, 33, 29, 0.48);
+    }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 18px;
+      color: currentColor;
+      font-size: 12px;
+      opacity: 0.82;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 3px 9px;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0.76;
+    }
+
+    .article-card h3 {
+      margin-bottom: 12px;
+      font-size: 22px;
+      line-height: 1.25;
+    }
+
+    .article-card p {
+      margin-bottom: 0;
+      color: currentColor;
+      opacity: 0.78;
+      font-size: 14px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.1fr);
+      gap: 42px;
+      align-items: center;
+    }
+
+    .about-image {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: var(--paper-deep);
+    }
+
+    .about-image img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .about-copy {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .quote {
+      margin: 26px 0;
+      padding-left: 18px;
+      border-left: 3px solid var(--gold);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      line-height: 1.36;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .chip {
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.45);
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(280px, 1.1fr);
+      gap: 38px;
+      align-items: stretch;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, 0.64);
+      box-shadow: 0 18px 46px rgba(58, 45, 31, 0.09);
+    }
+
+    .contact p {
+      color: var(--muted);
+    }
+
+    .links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .link-card {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fffdf8;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .link-card span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .arrow {
+      width: 30px;
+      height: 30px;
+      flex: 0 0 auto;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 999px;
+      background: rgba(81, 109, 91, 0.12);
+      color: var(--green);
+    }
+
+    footer {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-copy {
+        font-size: 16px;
+      }
+
+      .articles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        width: min(100% - 28px, 1120px);
+        min-height: 62px;
+      }
+
+      .nav-links {
+        gap: 0;
+        font-size: 13px;
+      }
+
+      .nav-links a {
+        padding: 7px 8px;
+      }
+
+      .brand span:last-child {
+        display: none;
+      }
+
+      .section {
+        width: min(100% - 28px, 1120px);
+        padding: 58px 0;
+      }
+
+      .hero {
+        padding-top: 34px;
+      }
+
+      h1 {
+        font-size: 43px;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-note {
+        margin-top: 12px;
+      }
+
+      .articles,
+      .links {
+        grid-template-columns: 1fr;
+      }
+
+      .article-card.featured {
+        grid-column: auto;
+      }
+
+      .article-card {
+        min-height: 238px;
+      }
+
+      .contact {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#home" aria-label="返回首页">
+        <span>你的名字</span>
+        <span>Your Name</span>
+      </a>
+      <div class="nav-links">
+        <a href="#home">首页</a>
+        <a href="#articles">文章</a>
+        <a href="#about">关于</a>
+        <a href="#contact">联系</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="section hero">
+      <div class="hero-grid">
+        <div class="hero-text reveal">
+          <p class="eyebrow">Technical Notes & Quiet Thinking</p>
+          <h1>你的名字<br>Your Name</h1>
+          <p class="hero-copy">这里记录技术文章、学习路径和一些慢慢想清楚的事。愿代码保持清晰，生活留有余温，写作成为和未来自己的认真对话。</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#articles">阅读文章</a>
+            <a class="button secondary" href="#contact">联系我</a>
+          </div>
+        </div>
+        <figure class="hero-media reveal">
+          <img src="assets/hero.png" alt="温暖插画风的书桌、电脑和笔记本">
+          <figcaption class="media-caption">A quiet desk for building, reading, and writing.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="articles">
+      <div class="section-head reveal">
+        <h2>精选文章</h2>
+        <p class="section-note">先放几篇示例技术文章，之后可以替换成你的真实标题、摘要和链接。</p>
+      </div>
+      <div class="articles">
+        <article class="article-card featured reveal">
+          <div>
+            <div class="article-meta">
+              <time datetime="2026-06-07">2026.06.07</time>
+              <span class="tag">工程实践</span>
+            </div>
+            <h3>如何建立稳定的学习系统</h3>
+          </div>
+          <p>把技术成长拆成可复盘的节奏：输入、实验、记录、输出，以及每周一次的轻量回看。</p>
+        </article>
+
+        <article class="article-card reveal">
+          <div>
+            <div class="article-meta">
+              <time datetime="2026-05-22">2026.05.22</time>
+              <span class="tag">前端</span>
+            </div>
+            <h3>一个前端项目的复盘笔记</h3>
+          </div>
+          <p>从需求拆解、组件边界到性能细节，记录一次项目完成后真正值得留下的判断。</p>
+        </article>
+
+        <article class="article-card reveal">
+          <div>
+            <div class="article-meta">
+              <time datetime="2026-04-18">2026.04.18</time>
+              <span class="tag">AI 工具</span>
+            </div>
+            <h3>AI 工具如何改变日常开发</h3>
+          </div>
+          <p>不是把思考外包，而是把重复劳动变薄，让工程师把注意力放回问题本身。</p>
+        </article>
+
+        <article class="article-card reveal">
+          <div>
+            <div class="article-meta">
+              <time datetime="2026-03-29">2026.03.29</time>
+              <span class="tag">写作</span>
+            </div>
+            <h3>写给未来自己的代码审美</h3>
+          </div>
+          <p>可读、可改、可解释的代码，往往比炫技更能抵抗时间。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="about-grid">
+        <figure class="about-image reveal">
+          <img src="assets/about.png" alt="温暖插画风的阅读、写作与代码笔记场景">
+        </figure>
+        <div class="about-copy reveal">
+          <p class="eyebrow">About This Blog</p>
+          <h2>关于我</h2>
+          <p>这里可以写你的职业方向、正在学习的技术、喜欢的工作方式，以及你希望通过博客长期沉淀下来的东西。</p>
+          <p class="quote">把复杂问题慢慢写清楚，是一种温柔但很有力量的能力。</p>
+          <p>目前页面使用占位内容。等你准备好真实资料，只需要替换姓名、简介、链接和文章列表，就能变成完整的个人主页。</p>
+          <div class="chips" aria-label="兴趣与方向">
+            <span class="chip">Frontend</span>
+            <span class="chip">Engineering Notes</span>
+            <span class="chip">AI</span>
+            <span class="chip">Reading</span>
+            <span class="chip">Writing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="contact reveal">
+        <div>
+          <p class="eyebrow">Stay In Touch</p>
+          <h2>联系</h2>
+          <p>如果你想交流技术文章、项目想法或合作机会，可以从这些入口找到我。</p>
+        </div>
+        <div class="links">
+          <a class="link-card" href="mailto:hello@example.com">
+            <strong>邮箱<br><span>hello@example.com</span></strong>
+            <span class="arrow">→</span>
+          </a>
+          <a class="link-card" href="https://github.com/" target="_blank" rel="noreferrer">
+            <strong>GitHub<br><span>github.com/yourname</span></strong>
+            <span class="arrow">→</span>
+          </a>
+          <a class="link-card" href="#" aria-label="公众号占位链接">
+            <strong>公众号<br><span>技术与手记</span></strong>
+            <span class="arrow">→</span>
+          </a>
+          <a class="link-card" href="#" aria-label="小红书占位链接">
+            <strong>小红书<br><span>@yourname</span></strong>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> 你的名字 / Your Name. Built as a warm technical notebook.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+
+    document.querySelectorAll(".reveal").forEach((item) => observer.observe(item));
+  </script>
+</body>
+</html>
